@@ -119,7 +119,7 @@ routeEdu.get('/topics/:iddiscipline/:idlevel', checkToken, async (req, res) => {
    try {
       const { iddiscipline, idlevel } = req.params;
       db = await connect();
-      const [rows] = await db.query(`SELECT knowledge_area, discipline, color, id, id_knowledge_area, id_discipline, id_level, description, details, created_by FROM vw_topics_resumen WHERE (created_by = ${req.idUser} OR created_by = 1) AND id_discipline = ${iddiscipline} AND id_level = ${idlevel}`);
+      const [rows] = await db.query(`SELECT DISTINCT knowledge_area, discipline, color, id, id_knowledge_area, id_discipline, id_level, description, details, created_by FROM vw_topics_resumen WHERE (created_by = ${req.idUser} OR created_by = 1) AND id_discipline = ${iddiscipline} AND id_level = ${idlevel}`);
       res.status(200).json(rows);
    } catch (err) {
       res.status(500).json({ message: db ? err.sqlMessage : "DB connection issue" });
